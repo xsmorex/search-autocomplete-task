@@ -1,12 +1,12 @@
 import cors from 'cors';
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express, { type Application, type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
 
 import { createSearchRouter } from './routes/search';
 import { AddressService } from './services/addressService';
 
-export const createApp = (addressService: AddressService) => {
+export const createApp = (addressService: AddressService): Application => {
   const app = express();
 
   app.use(helmet());
