@@ -9,12 +9,23 @@ import { AddressService } from './services/addressService';
 export const createApp = (addressService: AddressService): Application => {
   const app = express();
 
-  app.use(helmet());
+  // Configure CORS - allow client origin from env or all origins
+  const allowedOrigins = process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(',').map((origin) => origin.trim())
+    : '*';
+
   app.use(
     cors({
-      origin: '*',
+      origin: allowedOrigins,
+      credentials: true,
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
     }),
   );
+
+  app.use(helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  }));
   app.use(express.json());
   app.use(morgan('tiny'));
 
@@ -31,4 +42,3 @@ export const createApp = (addressService: AddressService): Application => {
 
   return app;
 };
-
